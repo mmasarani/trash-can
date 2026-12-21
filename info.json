@@ -1,0 +1,9 @@
+{
+  "name": "trash-can",
+  "version": "0.1.0",
+  "title": "Trash Can",
+  "author": "CaptchaPro",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.0"],
+  "description": "Adds a bottomless trash can for undesirables."
+}
