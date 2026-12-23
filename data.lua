@@ -3,7 +3,7 @@ trashCan.name = "trash-can"
 trashCan.minable = {mining_time = 0.2, result = "trash-can"}
 trashCan.gui_mode = "none"
 trashCan.logistic_mode = "storage"
-trashCan.max_logistic_slots = 30
+trashCan.max_logistic_slots = 1
 
 trashCan.flags = {"placeable-player", "player-creation"}
 
@@ -20,7 +20,7 @@ local trashCanItem = {
 local trashCanRecipe = {
   type = "recipe",
   name = "trash-can",
-  enabled = false,
+  enabled = true,
   ingredients = {
     {type = "item", name = "steel-chest", amount = 1},
     {type = "item", name = "advanced-circuit", amount = 5}

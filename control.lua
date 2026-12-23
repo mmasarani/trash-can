@@ -6,7 +6,7 @@ local function setupTrashCan(event)
       entity.set_filter(1, {name = "wood"})
     end
 
-    entity.clear_items_inside()
+    entity.remove_unfiltered_items = true
   end
 end
 
