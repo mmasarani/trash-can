@@ -23,7 +23,7 @@ local trashCanRecipe = {
   enabled = false,
   ingredients = {
     {type = "item", name = "steel-chest", amount = 1},
-    {type = "item", name = "advanced-ciruit", amount = 5}
+    {type = "item", name = "advanced-circuit", amount = 5}
   },
   results = {{type = "item", name = "trash-can", amount = 1}}
 }
