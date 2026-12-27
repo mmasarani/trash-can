@@ -1,11 +1,4 @@
-local trashCan = table.deepcopy(data.raw["infinity-container"]["infinity-chest"])
-trashCan.name = "trash-can"
-trashCan.minable = {mining_time = 0.2, result = "trash-can"}
-trashCan.gui_mode = "none"
-trashCan.logistic_mode = "storage"
-trashCan.max_logistic_slots = 1
-
-trashCan.flags = {"placeable-player", "player-creation"}
+local modes = {"storage", "buffer", "requester"}
 
 local trashCanItem = {
   type = "item",
@@ -13,7 +6,7 @@ local trashCanItem = {
   icon = "__base__/graphics/icons/infinity-chest.png",
   subgroup = "logistic-network",
   order = "b[storage]-z[trash-can]",
-  place_result = "trash-can",
+  place_result = "trash-can-storage",
   stack_size = 50
 }
 
@@ -22,10 +15,31 @@ local trashCanRecipe = {
   name = "trash-can",
   enabled = true,
   ingredients = {
-    {type = "item", name = "steel-chest", amount = 1},
-    {type = "item", name = "advanced-circuit", amount = 5}
+    {type = "item", name = "storage-chest", amount = 1},
+    {type = "item", name = "buffer-chest", amount = 1},
+    {type = "item", name = "requester-chest", amount = 1}
   },
   results = {{type = "item", name = "trash-can", amount = 1}}
 }
 
-data:extend({trashCan, trashCanItem, trashCanRecipe})
+data:extend({trashCanItem, trashCanRecipe})
+
+for _, mode in ipairs(modes) do
+  local chest = table.deepcopy(data.raw["infinity-container"]["infinity-chest"])
+
+  chest.name = "trash-can-" .. mode
+  chest.gui_mode = mode
+  chest.logistic_mode = mode
+  chest.erase_contents_when_mined = true
+  chest.fast_replaceable_group = "trash-can"
+  chest.minable = {mining_time = 0.2, result = "trash-can"}
+  chest.flags = {"placeable-player", "player-creation"}
+
+  if mode == "storage" then
+    chest.max_logistic_slots = 1
+  else 
+    chest.max_logistic_slots = 100
+  end
+
+  data:extend({chest})
+end
