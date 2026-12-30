@@ -28,7 +28,6 @@ for _, mode in ipairs(modes) do
   local chest = table.deepcopy(data.raw["infinity-container"]["infinity-chest"])
 
   chest.name = "trash-can-" .. mode
-  chest.gui_mode = mode
   chest.logistic_mode = mode
   chest.erase_contents_when_mined = true
   chest.fast_replaceable_group = "trash-can"
